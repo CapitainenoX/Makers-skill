@@ -20,7 +20,10 @@ its tokens on judgement, not on ffmpeg syntax.
 ## 0. Boot (once per session, ~2 s)
 
 ```bash
+# Claude Code, Antigravity (global, legacy, workspace), or the repo itself
 MK="$(ls -d ~/.claude/skills/maker/toolbelt/mk .claude/skills/maker/toolbelt/mk \
+      ~/.gemini/config/skills/maker/toolbelt/mk ~/.gemini/antigravity/skills/maker/toolbelt/mk \
+      .agents/skills/maker/toolbelt/mk .agent/skills/maker/toolbelt/mk \
       ./skills/maker/toolbelt/mk 2>/dev/null | head -1)"
 "$MK" doctor            # writes .maker/env + capabilities.json — read it, do not re-probe
 . .maker/env            # exports $MK and $MAKER_HOME for the rest of the session
@@ -106,6 +109,20 @@ What makes the second run fast, in order of value:
 
 If a second run is taking longer than five minutes, you are re-deriving something that is
 already in `.maker/`. Stop and read it.
+
+## 3c. House defaults — what a video is unless the creator says otherwise
+
+- **English.** Script, narration (`mk tts` defaults to `--lang en`, voice Christopher), on-screen
+  text, title and description. Reply to the creator in their own language; make the
+  video in English unless they ask for another one.
+- **Black and white, pro.** `maker-remotion`'s `style: "mono"`: white paper, black ink,
+  inverted slabs for rhythm, logos in ink, the ghost keyword and the HUD, the `graphic`
+  motion language (masks and hard-edged transitions). Colour only on request
+  (`"style": "color"`).
+- **Cut on the voice.** `mk tts` → `mk remotion sync` → render → `mk mix`. Scenes 2–4 s,
+  readable, with a punch-in on every emphasised word.
+
+A ruling in `.maker/memory/feedback.md` overrides these, like everything else.
 
 ## 4. Non-negotiables
 
