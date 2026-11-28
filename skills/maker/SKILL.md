@@ -20,7 +20,10 @@ its tokens on judgement, not on ffmpeg syntax.
 ## 0. Boot (once per session, ~2 s)
 
 ```bash
+# Claude Code, Antigravity (global, legacy, workspace), or the repo itself
 MK="$(ls -d ~/.claude/skills/maker/toolbelt/mk .claude/skills/maker/toolbelt/mk \
+      ~/.gemini/config/skills/maker/toolbelt/mk ~/.gemini/antigravity/skills/maker/toolbelt/mk \
+      .agents/skills/maker/toolbelt/mk .agent/skills/maker/toolbelt/mk \
       ./skills/maker/toolbelt/mk 2>/dev/null | head -1)"
 "$MK" doctor            # writes .maker/env + capabilities.json — read it, do not re-probe
 . .maker/env            # exports $MK and $MAKER_HOME for the rest of the session

@@ -22,8 +22,11 @@ ffmpeg. Un modèle frontier fait la même chose, en plus subtil.
 ```bash
 git clone https://github.com/CapitainenoX/Makers-skill.git
 cd Makers-skill
-./install.sh                # ~/.claude/skills  (partout)
-./install.sh --project      # ./.claude/skills  (ce projet seulement)
+./install.sh                          # Claude Code : ~/.claude/skills  (partout)
+./install.sh --project                # Claude Code : ./.claude/skills  (ce projet seulement)
+./install.sh --antigravity            # Antigravity : ~/.gemini/config/skills  (tous les workspaces)
+./install.sh --antigravity --project  # Antigravity : ./.agents/skills  (ce workspace)
+./install.sh --yes                    # remplace sans demander (pour un agent)
 ```
 
 Puis vérifie l'hôte :
